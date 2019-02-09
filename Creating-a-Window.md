@@ -2,6 +2,7 @@ In this article, we'll walk through the steps required to create a window using 
 window like title, position or size. You can find GLFW's documentation about window creation [here](https://glfw.org/docs/latest/window_guide.html) 
 and behind every element in the following table of contents.
 
+
 1. [Initialization](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#1-initialization) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/intro_guide.html#intro_init))*
 2. [Window Creation Hints](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#2-window-creation-hints) *(see 
@@ -57,8 +58,8 @@ Window creation hints are properties that - as the name suggests - can only be c
 window hints which you can read about [here](https://www.glfw.org/docs/latest/window_guide.html#window_hints_values).<br>
 If you plan on working with multiple windows it's always smart to reset the window hints to their default values using 
 `GLFW.glfwDefaultWindowHints()`.<br>
-Changing the value of a window hint can be done by calling `GLFW.glfwWindowHint( hint,value )`; hints and values are available as constants in the 
-`GLFW` class.<br>
+Changing the value of a window hint can be done by calling `glfwWindowHint( hint,value )`; hints and values are available as constants in the `GLFW` 
+class.<br>
 There are some window creation hints I always change when creating a new window:
 ```java
 GLFW.glfwWindowHint( GLFW.GLFW_RESIZABLE,GLFW.GLFW_FALSE ); // user cannot resize window
@@ -74,8 +75,8 @@ GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MINOR,3 );
 
 #### 3. Window Creation
 After initializing GLFW and making sure the created window has the desired properties on creation we can command GLFW to create the actual window. 
-This is done by calling `GLFW.glfwCreateWindow( width,height,title,monitor,share )`. While the first three parameters are rather easy to grasp 
-`monitor` and `share` require some explanation:
+This is done by calling `glfwCreateWindow( width,height,title,monitor,share )`. While the first three parameters are rather easy to grasp `monitor` 
+and `share` require some explanation:
  - `monitor` refers to the monitor we want the window to be displayed on when in fullscreen mode. Setting this to `MemoryUtil.NULL` will cause the 
 window to be displayed in normal windowed mode.
  - `share` can be used to create a second OpenGL context on a second thread for example. Also setting this to `MemoryUtil.NULL` is a good idea for 
@@ -122,9 +123,9 @@ set-methods cannot be called while `glfwWindow` is still `NULL` meaning using th
 #### 5. Showing and Updating the Window
 We previously set the window hint `GLFW_VISIBLE` to be `false` to hide our window until we are ready to show it. In between window creation and 
 showing the window there usually are a few more steps like setting up OpenGL and loading resources for a splash screen. Setting up OpenGL actually 
-is something we still have to do by calling `GLFW.makeContextCurrent( windowHandle )` after the window creation.<br>
-We now can show our window by calling `GLFW.glfwShowWindow( windowHandle )`. Hiding it again - which can be done at any point for example while 
-changing the windows position and size when the user changed the in-game settings follows the same principle `GLFW.glfwHideWindow( windowHandle )`.
+is something we still have to do by calling `makeContextCurrent( windowHandle )` after the window creation.<br>
+We now can show our window by calling `glfwShowWindow( windowHandle )`. Hiding it again - which can be done at any point for example while changing 
+the windows position and size when the user changed the in-game settings follows the same principle `glfwHideWindow( windowHandle )`.
 
 In order for GLFW windows to function, they regularly have to communicate with the operating system to get information like if the exit button 
 has been pressed or if the user has pressed a key (see [Keyboard Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Keyboard-Input)). 
@@ -138,9 +139,9 @@ to as the new back buffer.
 
 #### 6. Memory Management and Termination
 Because GLFW windows are native objects they allocate resources Java has no access to. To destroy these resources after a window is no longer needed 
-we have to call `GLFW.glfwDestroyWindow( windowHandle )`.<br>
+we have to call `glfwDestroyWindow( windowHandle )`.<br>
 By default, the window will not close itself when the user clicks the exit button which is why there is a method 
-`GLFW.glfwWindowShouldClose( windowHandle )` that returns `true` if the exit button has been pressed. You then have to make sure your game exits 
+`glfwWindowShouldClose( windowHandle )` that returns `true` if the exit button has been pressed. You then have to make sure your game exits 
 correctly and calls the aforementioned `glfwDestroyWindow` method.
 
 If you are closing your game you also want to get rid of the native resources GLFW has piled up since calling `glfwInit`. This can be done with the 
