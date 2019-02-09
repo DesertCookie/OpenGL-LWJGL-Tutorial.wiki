@@ -3,23 +3,23 @@ windowed fullscreen windows. You can find GLFW's documentation about these topic
 behind every element in the following table of contents.
 
 
-1. [Monitors]() *(see 
+1. [Monitors](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#1-monitors) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/monitor_guide.html))*
-2. [GLFWVidMode]() *(see 
+2. [GLFWVidMode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#2-glfwvidmode) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/monitor_guide.html#monitor_modes))*
-3. [Fullscreen Mode]() *(see 
+3. [Fullscreen Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#3-fullscreen-mode) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_full_screen))*
-4. [More Window Hints]() *(see 
+4. [More Window Hints](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#4-more-window-hints) *(see 
 [GLFW Wiki](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#2-window-creation-hints))*
-   - [Multisampling and Limiting Framerate]()
-   - [Borderless Fullscreen Mode]()
-5. [VSync]() *(see 
+   - [Multisampling and Limiting Framerate](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#multisampling-and-limiting-framerate)
+   - [Borderless Fullscreen Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#borderless-fullscreen-mode)
+5. [VSync](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#5-vsync) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#buffer_swap))*
-6. [Window Attributes]() *(see 
+6. [Window Attributes](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#6-window-attributes) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_attribs))*
-7. [Window Events]() *(see 
+7. [Window Events](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#7-window-events) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_properties))*
-8. [Window Icons]() *(see 
+8. [Window Icons](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#8-window-icons) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_icon))*
 
 ---
