@@ -2,18 +2,18 @@ In this article, we'll walk through the steps required to create a window using 
 window like title, position or size. You can find GLFW's documentation about window creation [here](https://glfw.org/docs/latest/window_guide.html) 
 and behind every element in the following table of contents.
 
-1. [Initialization]() *(see 
+1. [Initialization](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#1-initialization) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/intro_guide.html#intro_init))*
-2. [Window Creation Hints]() *(see 
+2. [Window Creation Hints](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#2-window-creation-hints) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_hints))*
-3. [Window Creation]() *(see 
+3. [Window Creation](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#3-window-creation) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_creation))*
-4. [Changing Window Properties]() *(see 
+4. [Changing Window Properties](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#4-changing-window-properties) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_properties))*
-5. [Showing and Updating the Window]() *(see GLFW Wiki 
+5. [Showing and Updating the Window](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#5-showing-and-updating-the-window) *(see GLFW Wiki 
 [here](https://glfw.org/docs/latest/window_guide.html#window_hide) and [here](https://glfw.org/docs/latest/window_guide.html#window_events))*
-6. [Memory Management and Termination]() *(see GLFW Wiki 
-[here](https://glfw.org/docs/latest/window_guide.html#window_destruction) and 
+6. [Memory Management and Termination](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#6-memory-management-and-termination) 
+*(see GLFW Wiki [here](https://glfw.org/docs/latest/window_guide.html#window_destruction) and 
 [here](https://glfw.org/docs/latest/intro_guide.html#intro_init_terminate))*
 
 ---
