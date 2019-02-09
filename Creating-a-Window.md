@@ -101,8 +101,8 @@ Common reasons for the window creation failing are:
 Certain properties of a window - basically all that ar not rendering context related - can be changed using GLFW's static 
 `glfwSet...( windowHandle,value )` methods. Here's a list of the most useful set-methods:
 ```java
-GLFW.glfwSetWindowSize( windowHandle,width,height );
 GLFW.glfwSetWindowTitle( windowHandle,title );
+GLFW.glfwSetWindowSize( windowHandle,width,height );
 GLFW.glfwSetWindowPos( windowHandle,xPos,yPos );
 ```
 Get-methods require some explanation as they don't directly return the requested value but require a target for the requested value(s) to be 
@@ -186,11 +186,11 @@ public static void terminateGlfw() {
 }
 ```
 ```java
-public void setSize( int width,int height ) {
-    GLFW.glfwSetWindowSize( glfwWindow,width,height );
-}
 public void setTitle( String title ) {
     GLFW.glfwSetWindowTitle( glfwWindow,title );
+}
+public void setSize( int width,int height ) {
+    GLFW.glfwSetWindowSize( glfwWindow,width,height );
 }
 public void setPos( int xPos,int yPos ) {
     GLFW.glfwSetWindowPos( glfwWindow,xPos,yPos );
