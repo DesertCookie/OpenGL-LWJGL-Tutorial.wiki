@@ -1,4 +1,3 @@
-## Setting up a Project
 In this article, you'll find instructions on how to set up an LWJGL project in Eclipse and IntelliJ IDEA, with and without build tools like Gradle.
 
 #### Eclipse or IntelliJ (no build tools)
