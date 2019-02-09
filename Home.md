@@ -25,10 +25,10 @@ and camera movement.
 14. [Keyboard Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#glfw) - Getting keyboard input using GLFW.
 15. [Sprites](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#2d-rendering) - Rendering 2D sprites using a sprite sheet.
 16. [Sprite Animation](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#2d-rendering) - Animating 2D sprites with shaders.
-17. [BitMap Fonts](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#font-rendering) - Rendering fonts using bitmap font information.
-18. [Signed Distance Field Fonts](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#font-rendering) - Advanced font rendering using signed 
+17. [BitMap Fonts](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#text-rendering) - Rendering fonts using bitmap font information.
+18. [Signed Distance Field Fonts](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#text-rendering) - Advanced font rendering using signed 
 distance fields.
-19. [Creating Fonts at Runtime](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#font-rendering) - Creating bitmap fonts at runtime.
+19. [Creating Fonts at Runtime](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#text-rendering) - Creating bitmap fonts at runtime.
 20. [Advanced GLFW](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#glfw) - Advanced techniques to control your GLFW window.
 21. [Gamepad Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#glfw) - Getting gamepad input using GLFW.
 22. [Clipboard Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#glfw) - Getting clipboard input using GLFW.
@@ -38,8 +38,7 @@ distance fields.
 #### Tutorials by Topic
 ##### GLFW
 - [Creating a Window](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window) - Creating a window as render target using the 
-GLFW 
-library. *([code]())*
+GLFW library. *([code](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/blob/master/src/glfw/Window.java))*
 - [Advanced GLFW](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW) - Advanced techniques like multisampling and vsync. 
 *([code]())*
 - [Mouse Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Mouse-Input) - Getting mouse input and changing mouse behavior using 
@@ -73,7 +72,7 @@ camera movement with shaders. *([code]())*
 *([code]())*
 - [Sprite Animation](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Sprite-Animation) - Animating 2D sprites with shaders. 
 *([code]())*
-##### Font Rendering
+##### Text Rendering
 - [BitMap Fonts](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Bitmap-Fonts) - Rendering fonts with shaders using bitmap font 
 information. *([code]())*
 - [Signed Distance Field Fonts](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Signed-Distance-Field-Fonts) - Advanced font rendering 
