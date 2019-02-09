@@ -155,27 +155,27 @@ private static boolean glfwInitialized;
 private long glfwWindow;
 ```
 ```java
-public Window() {
-    if(!glfwInitialized) {
-        GLFWErrorCallback.createPrint( System.err ).set();
-        
-        boolean success;
-        success = GLFW.glfwInit();
-        if(!success) throw new IllegalStateException( "GLFW initialization failed" );
-        
-        glfwInitialized = true;
-    }
-    
-    GLFW.glfwDefaultWindowHints();
-    GLFW.glfwWindowHint( GLFW.GLFW_RESIZABLE,GLFW.GLFW_FALSE );
-    GLFW.glfwWindowHint( GLFW.GLFW_VISIBLE,GLFW.GLFW_FALSE );
-    GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MAJOR,3 );
-    GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MINOR,3 );
-    
-    glfwWindow = GLFW.glfwCreateWindow( 1280,720,"Window Title",MemoryUtil.NULL,MemoryUtil.NULL );
-    if(glfwWindow == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
-    
-    GLFW.glfwMakeContextCurrent( glfwWindow );
+public Window( String title,int width,int height ) {
+	if(!glfwInitialized) {
+		GLFWErrorCallback.createPrint( System.err ).set();
+		
+		boolean success;
+		success = GLFW.glfwInit();
+		if(!success) throw new IllegalStateException( "GLFW initialization failed" );
+		
+		glfwInitialized = true;
+	}
+	
+	GLFW.glfwDefaultWindowHints();
+	GLFW.glfwWindowHint( GLFW.GLFW_RESIZABLE,GLFW.GLFW_FALSE ); // user cannot resize window
+	GLFW.glfwWindowHint( GLFW.GLFW_VISIBLE,GLFW.GLFW_FALSE ); // window is not automatically visible after creation
+	GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MAJOR,3 );
+	GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MINOR,3 );
+	
+	glfwWindow = GLFW.glfwCreateWindow( width,height,title,MemoryUtil.NULL,MemoryUtil.NULL );
+	if(glfwWindow == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
+	
+	GLFW.glfwMakeContextCurrent( glfwWindow );
 }
 ```
 ```java
