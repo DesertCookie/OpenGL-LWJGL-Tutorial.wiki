@@ -3,7 +3,7 @@ If you have no or little prior experience with game engine development I recomme
 have decent experience and are just looking to learn a new aspect of rendering with OpenGL I recommend the list of tutorials sorted by their topic 
 at the bottom of the file.
 
-1. [Window Creation](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#glfw) - Creating a window using the GLFW library.
+1. [Creating a Window](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#glfw) - Creating a window using the GLFW library.
 2. [Rendering with Immediate Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#basic-rendering) - Simple rendering using OpenGL's 
 fixed function pipeline.
 3. [Texturing](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki#basic-rendering) - Loading and rendering images.
@@ -37,7 +37,8 @@ distance fields.
 
 #### Tutorials by Topic
 ##### GLFW
-- [Window Creation](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Window-Creation) - Creating a window as render target using the GLFW 
+- [Creating a Window](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window) - Creating a window as render target using the 
+GLFW 
 library. *([code]())*
 - [Advanced GLFW](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW) - Advanced techniques like multisampling and vsync. 
 *([code]())*
