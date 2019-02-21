@@ -65,17 +65,12 @@ There are some window creation hints I always change when creating a new window:
 GLFW.glfwWindowHint( GLFW.GLFW_RESIZABLE,GLFW.GLFW_FALSE ); // user cannot resize window
 GLFW.glfwWindowHint( GLFW.GLFW_VISIBLE,GLFW.GLFW_FALSE ); // window is not automatically visible after creation
 ```
-It also can be useful to know how to specify the version of OpenGL you want your window to use as GLFW also takes care of creating the OpenGL 
-context used for rendering. By applying these window hints we make sure OpenGL 3.3 is used which is required for later tutorials:
-```java
-GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MAJOR,3 );
-GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MINOR,3 );
-```
 
 
 #### 3. Window Creation
 After initializing GLFW and making sure the created window has the desired properties on creation we can command GLFW to create the actual window. 
-This is done by calling `glfwCreateWindow( width,height,title,monitor,share )`. While the first three parameters are rather easy to grasp `monitor` 
+This is done by calling `glfwCreateWindow( width,height,title,monitorHandle,share )`. While the first three parameters are rather easy to grasp 
+`monitor` 
 and `share` require some explanation:
  - `monitor` refers to the monitor we want the window to be displayed on when in fullscreen mode. Setting this to `MemoryUtil.NULL` will cause the 
 window to be displayed in normal windowed mode.
@@ -136,6 +131,14 @@ before the screen is reset and the rendering process for the next frame begins. 
 and back buffers making the image that was rendered to the back buffer appear on screen while the old front buffer can be reset and now is rendered 
 to as the new back buffer.
 
+For a basic game it's often enough to check if the window was closed by the user to determine whether the game loop should run. This can be done by 
+calling `glfwWindowShouldClose`. For convenience I wrapped it in a nice method:
+```java
+public boolean isOpen() {
+	return !GLFW.glfwWindowShouldClose( glfwWindow );
+}
+```
+
 
 #### 6. Memory Management and Termination
 Because GLFW windows are native objects they allocate resources Java has no access to. To destroy these resources after a window is no longer needed 
@@ -150,6 +153,7 @@ method `GLFW.glfwTerminate()`.
 ---
 
 This is a shortened version of how [my class](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/blob/master/src/glfw/Window.java) looks now:
+
 ```java
 private static boolean glfwInitialized;
 private long glfwWindow;
@@ -169,8 +173,6 @@ public Window( String title,int width,int height ) {
 	GLFW.glfwDefaultWindowHints();
 	GLFW.glfwWindowHint( GLFW.GLFW_RESIZABLE,GLFW.GLFW_FALSE ); // user cannot resize window
 	GLFW.glfwWindowHint( GLFW.GLFW_VISIBLE,GLFW.GLFW_FALSE ); // window is not automatically visible after creation
-	GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MAJOR,3 );
-	GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MINOR,3 );
 	
 	glfwWindow = GLFW.glfwCreateWindow( width,height,title,MemoryUtil.NULL,MemoryUtil.NULL );
 	if(glfwWindow == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
@@ -218,6 +220,9 @@ public int getYPos() {
 }
 ```
 ```java
+public boolean isOpen() {
+	return !GLFW.glfwWindowShouldClose( glfwWindow );
+}
 public void show() {
     GLFW.glfwShowWindow( glfwWindow );
 }
