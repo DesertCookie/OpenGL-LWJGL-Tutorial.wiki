@@ -3,12 +3,12 @@ OpenGL 3.3 upwards, it is a good place to start because it requires the same set
 using later and introduces you to the basics of rendering.
 
 
-1. [Setting up OpenGL]()
-2. [Starting and Stopping Rendering]()
-3. [OpenGL's Coordinate System(s)]()
-4. [Rendering a Quad]()
-5. [Coloring the Quad]()
-6. [Rendering the Quad using `GL_TRIANGLES`]()
+1. [Setting up OpenGL](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode#1-setting-up-opengl)
+2. [Starting and Stopping Rendering](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode#2-starting-and-stopping-rendering)
+3. [OpenGL's Coordinate System(s)](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode#3-opengls-coordinate-systems)
+4. [Rendering a Quad](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode#4-rendering-a-quad)
+5. [Coloring the Quad](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode#5-coloring-the-quad)
+6. [Rendering the Quad using `GL_TRIANGLES`](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode#6-rendering-the-quad-using-gl_triangles)
 
 ---
 
