@@ -65,11 +65,13 @@ To keep this in mind is important when we attempt to render a quad in a second.
 
 #### 4. Rendering a Quad
 Now that we know how to work with OpenGL's coordinates we can put together a list of vertex positions that will display a centered quad:
+<p align="center"><img src="https://i.imgur.com/u9BBHD4.png" alt="Coordinates for a quad" height="250"></p>
+
 ```java
--0.5F, -0.5F, 0.0F,
--0.5F, 0.5F, 0.0F,
-0.5F, 0.5F, 0.0F,
-0.5F, -0.5F, 0.0F
+-0.5, 0.5, 0.0, // vertex 0
+-0.5, -0.5, 0.0, // vertex 1
+0.5, -0.5, 0.0, // vertex 2
+0.5, 0.5, 0.0 // vertex 3
 ```
 Note that we have to work with floats everywhere. OpenGL provides methods to specify vertex positions as `double` but it's best to use `float` to 
 follow conventions. It also is convention to specify vertices in counter-clockwise order, which is why in the second line we change the y-coordinate 
@@ -109,20 +111,24 @@ float red = color.getRed() / 255.0F;
 *Don't forget to calculate with `float` values instead of `int`s to get decimals!*
 
 #### 6. Rendering the Quad using `GL_TRIANGLES`
-We just rendered a quad using `GL_QUADS` in the `glBegin` method. Why would we do the same using triangles now? Well, most models only consist out 
-of triangles and it is generally a good idea to keep all rendering limited to triangles (for now). This means we will have to specify a total of six 
-vertices instead of four. Right now this will look like we are making the rendering worse because we have to specify more data to get the same 
+We just rendered a quad using `GL_QUADS` in the `glBegin` method. Why would we do the same using `GL_TRIANGLES` now? Well, most models only consist 
+out of triangles and it is generally a good idea to keep all rendering limited to triangles (for now). This means we will have to specify a total of 
+six vertices instead of four. Right now this will look like we are making the rendering worse because we have to specify more data to get the same 
 result, but once we get into shaders and rendering using indices we can draw these 6 vertices, while only specifying 4 vertex positions - it's a 
 little bit like magic.
 
+Just for reference, this is how getting our vertex position now looks visualized:
+<p align="center"><img src="https://i.imgur.com/SVTCF9o.png" alt="Coordinates for a quad using triangles" height="250"></p>
+
+
 This is how the vertex declaration in your `drawQuad`-method should look like now:
 ```java
-GL11.glVertex2f( x,y );
-GL11.glVertex2f( x,y + h );
-GL11.glVertex2f( x + w,y + h );
-GL11.glVertex2f( x + w,y + h );
-GL11.glVertex2f( x + w,y );
-GL11.glVertex2f( x,y );
+GL11.glVertex2f( x,y ); // vertex 0
+GL11.glVertex2f( x,y + h ); // vertex 1
+GL11.glVertex2f( x + w,y + h ); // vertex 2
+GL11.glVertex2f( x + w,y + h ); // vertex 2
+GL11.glVertex2f( x + w,y ); // vertex 3
+GL11.glVertex2f( x,y ); // vertex 0
 ```
 Rendering now truly is as easy as pie. Just call this draw method in your game loop 
 ([example](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/blob/master/test/ImmediateModeRendering.java)) before swapping your window buffers
