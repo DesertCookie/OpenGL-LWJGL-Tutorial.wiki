@@ -56,16 +56,16 @@ that drawcall we have to call `GL11.glEnd()`.
 
 #### 3. OpenGL's Coordinate System(s)
 The coordinate system used by OpenGL is a right-handed three-dimensional coordinate system in which the axes are defined as follows:
-<p align="center"><img src="https://i.imgur.com/4zpT5iR.png" alt="OpenGL coordinate system" height="250"></p>
+<p align="center"><img src="https://i.imgur.com/4zpT5iR.png" alt="OpenGL coordinate system" height="400"></p>
 Instead of using pixel-perfect coordinates, meaning one pixel of the monitor corresponds to one unit in OpenGL, the edges of the window have the 
 following coordinates:
-<p align="center"><img src="https://i.imgur.com/Ebyqts0.png" alt="OpenGL screen coordinates" height="250"></p>
+<p align="center"><img src="https://i.imgur.com/Ebyqts0.png" alt="OpenGL screen coordinates" height="400"></p>
 To keep this in mind is important when we attempt to render a quad in a second.
 
 
 #### 4. Rendering a Quad
 Now that we know how to work with OpenGL's coordinates we can put together a list of vertex positions that will display a centered quad:
-<p align="center"><img src="https://i.imgur.com/u9BBHD4.png" alt="Coordinates for a quad" height="250"></p>
+<p align="center"><img src="https://i.imgur.com/u9BBHD4.png" alt="Coordinates for a quad" height="400"></p>
 
 ```java
 -0.5, 0.5, 0.0, // vertex 0
@@ -118,7 +118,7 @@ result, but once we get into shaders and rendering using indices we can draw the
 little bit like magic.
 
 Just for reference, this is how getting our vertex position now looks visualized:
-<p align="center"><img src="https://i.imgur.com/SVTCF9o.png" alt="Coordinates for a quad using triangles" height="250"></p>
+<p align="center"><img src="https://i.imgur.com/SVTCF9o.png" alt="Coordinates for a quad using triangles" height="400"></p>
 
 
 This is how the vertex declaration in your `drawQuad`-method should look like now:
