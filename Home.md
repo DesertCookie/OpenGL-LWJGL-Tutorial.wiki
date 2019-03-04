@@ -50,7 +50,7 @@ using GLFW. *([code]())*
 - [Clipboard Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Clipboard-Input) - Getting and setting clipboard values using GLFW. 
 *([code]())*
 ##### Basic Rendering
-- [Immediate Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Immediate-Mode) - Simple rendering using OpenGL's old fixed function 
+- [Immediate Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Rendering-with-Immediate-Mode) - Simple rendering using OpenGL's old fixed function 
 pipeline. *([code]())*
 - [Texturing](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Texturing) - Loading and rendering images with immediate mode. 
 *([code]())*
