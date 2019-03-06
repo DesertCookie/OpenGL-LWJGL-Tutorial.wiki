@@ -11,7 +11,7 @@ behind every element in the following table of contents.
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#window_full_screen))*
 4. [More Window Hints](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#4-more-window-hints) *(see 
 [GLFW Wiki](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#2-window-creation-hints))*
-   - [Multisampling and Limiting Framerate](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#multisampling-and-limiting-framerate)
+   - [Multisampling and limiting Framerate](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#multisampling-and-limiting-framerate)
    - [Borderless Fullscreen Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#borderless-fullscreen-mode)
    - [Other Window Hints](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#other-window-hints)
 5. [VSync](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#5-vsync) *(see 
@@ -68,7 +68,7 @@ There are several window hints I only hinted at last time (see what I did there?
 other window creation hints](https://www.glfw.org/docs/latest/window_guide.html#window_hints_values) that allow us to do great things like 
 multisampling or making a windowed fullscreen window.
 
-##### Multisampling and Limiting Framerate
+##### Multisampling and limiting Framerate
 Two window hints, namely `GLFW_SAMPLES` and `GLFW_REFRESH_RATE` allow us to enable multisampling and control the maximum framerate. The latter one 
 is easy to apply, just call `glfwWindowHint( GLFW_REFRESH_RATE,value )` with `value` being the desired amount of frames per second.<br>
 Enabling multisampling on the window's framebuffers is a little more complicated as the `glfwWindowHint` call on its own isn't enough. You 
