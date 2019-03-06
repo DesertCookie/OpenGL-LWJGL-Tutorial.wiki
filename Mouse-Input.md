@@ -2,10 +2,14 @@ In this article, we'll get into retrieving user input, specifically from the mou
 [here](https://glfw.org/docs/latest/input_guide.html#input_mouse).
 
 
-1. [Button Input]()
-2. [Cursor Position]()
-3. [Scroll Wheel Input]()
-4. [Is the Cursor in the Window?]()
+1. [Button Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Mouse-Input#1-button-input) (see 
+[GLFW Wiki](https://www.glfw.org/docs/latest/input_guide.html#input_mouse_button))
+2. [Cursor Position](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Mouse-Input#2-cursor-position) (see 
+[GLFW Wiki](https://www.glfw.org/docs/latest/input_guide.html#cursor_pos))
+3. [Scroll Wheel Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Mouse-Input#3-scroll-wheel-input) (see 
+[GLFW Wiki](https://www.glfw.org/docs/latest/input_guide.html#scrolling))
+4. [Is the Cursor in the Window?](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Mouse-Input#4-is-the-cursor-in-the-window) (see 
+[GLFW Wiki](https://www.glfw.org/docs/latest/input_guide.html#cursor_enter))
 
 ---
 
