@@ -13,6 +13,7 @@ behind every element in the following table of contents.
 [GLFW Wiki](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Creating-a-Window#2-window-creation-hints))*
    - [Multisampling and Limiting Framerate](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#multisampling-and-limiting-framerate)
    - [Borderless Fullscreen Mode](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#borderless-fullscreen-mode)
+   - [Other Window Hints](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#other-window-hints)
 5. [VSync](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#5-vsync) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/window_guide.html#buffer_swap))*
 6. [Window Attributes](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW#6-window-attributes) *(see 
@@ -83,12 +84,20 @@ GLFW.glfwWindowHint( GLFW.GLFW_RED_BITS,vidMode.redBits() );
 GLFW.glfwWindowHint( GLFW.GLFW_GREEN_BITS,vidMode.greenBits() );
 GLFW.glfwWindowHint( GLFW.GLFW_BLUE_BITS,vidMode.blueBits() );
 GLFW.glfwWindowHint( GLFW.GLFW_REFRESH_RATE,vidMode.refreshRate() );
-glfwWindow = GLFW.glfwCreateWindow( vidMode.width(),vidMode.height(),"Window Title",monitorHandle,MemoryUtil.NULL );
+windowHandle = GLFW.glfwCreateWindow( vidMode.width(),vidMode.height(),"Window Title",monitorHandle,MemoryUtil.NULL );
 ```
 ... or when switching to it from windowed mode after window creation:
 ```java
 GLFWVidMode vidMode = GLFW.glfwGetVideoMode( monitorHandle ); // monitor handle of the monitor the window should be on
 GLFW.glfwSetWindowMonitor( windowHandle,monitorHandle,xPos,yPos,vidMode.width(),vidMode.height(),vidMode.refreshRate() );
+```
+
+##### Other Window Hints
+It also can be useful to know how to specify the version of OpenGL you want your window to use as GLFW also takes care of creating the OpenGL 
+context used for rendering. By applying these window hints we make sure OpenGL 3.3 is used which is required for later tutorials:
+```java
+GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MAJOR,3 );
+GLFW.glfwWindowHint( GLFW.GLFW_CONTEXT_VERSION_MINOR,3 );
 ```
 
 
@@ -135,7 +144,7 @@ GLFW.glfwSet...Callback( windowHandle,( parameters ) -> {
 ```
 ... for example:
 ```java
-GLFW.glfwSetWindowFocusCallback( glfwWindow,( window,focused ) -> {
+GLFW.glfwSetWindowFocusCallback( windowHandle,( window,focused ) -> {
     if( focused ) System.out.println( "The window is in focus!" );
 } );
 ```
@@ -181,5 +190,14 @@ public GLFWVidMode[] getVidModes() {
     for( int i = 0;i < monitorHandles.length;i++ )
         vidModes[ i ] = GLFW.glfwGetVideoMode( monitorHandles[ i ] );
     return vidModes;
+}
+```
+Centering a window using `GLFWVidMode`:
+```java
+public void center() {
+	GLFWVidMode vidMode = GLFW.glfwGetVidMode( GLFW.glfwGetPrimaryMonitor() );
+	int xPos = (vidMode.width-width) / 2; // with 'width' being the window's width
+	int yPos = (vidMode.height-height) / 2; // with 'height' being the window's height
+	glfwSetWindowPos( windowHandle,xPos,yPos );
 }
 ```
