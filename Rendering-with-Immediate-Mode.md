@@ -110,6 +110,7 @@ float red = color.getRed() / 255.0F;
 ```
 *Don't forget to calculate with `float` values instead of `int`s to get decimals!*
 
+
 #### 6. Rendering the Quad using `GL_TRIANGLES`
 We just rendered a quad using `GL_QUADS` in the `glBegin` method. Why would we do the same using `GL_TRIANGLES` now? Well, most models only consist 
 out of triangles and it is generally a good idea to keep all rendering limited to triangles (for now). This means we will have to specify a total of 
@@ -131,8 +132,23 @@ GL11.glVertex2f( x + w,y ); // vertex 3
 GL11.glVertex2f( x,y ); // vertex 0
 ```
 Rendering now truly is as easy as pie. Just call this draw method in your game loop 
-([example](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/blob/master/test/ImmediateModeRendering.java)) before swapping your window buffers
- and after clearing the screen and you should see a quad, made up of triangles.
+([example](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/blob/master/test/ImmediateModeRendering.java)) before swapping your window buffers 
+and after clearing the screen and you should see a quad, made up of triangles.
+
+
+#### Bonus
+If you want to render using screen space coordinates instead, you can easily convert between them like this (this positions the origin in the top 
+left; `x`, `y`, `w` and `h` being the position and size as `int`s in pixels):
+```java
+float fx = x * 2.0F / window.getWidth() - 1;
+float fy = y * -2.0F / window.getWidth() + 1;
+float fw = (float) w * 2 / window.getWidth();
+float fh = (float) h * -2 / window.getHeight();
+```
+I created a method `drawPixelPerfectQuad( int,int,int,int,Color )` for this. Keep in mind though that the windows title bar counts as height too. On 
+Windows the title bar already occupies 30 pixels. A quad positioned at `x:50` and `y:50` like in 
+[this example](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/blob/master/test/ImmediateModeRendering.java#L23) would look like it's closer 
+to the top.
 
 ---
 
@@ -177,5 +193,12 @@ public void drawBetterQuad( float x,float y,float w,float h,Color color ) {
     GL11.glVertex2f( x,y );
     
     GL11.glEnd();
+}
+public void drawPixelPerfectQuad( Window window,int x,int y,int w,int h,Color color ) {
+	float fx = x * 2.0F / window.getWidth() - 1;
+	float fy = y * -2.0F / window.getWidth() + 1;
+	float fw = (float) w * 2 / window.getWidth();
+	float fh = (float) h * -2 / window.getHeight();
+	this.drawBetterQuad( fx,fy,fw,fh,color );
 }
 ```
