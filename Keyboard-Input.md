@@ -2,9 +2,9 @@ In this article, we'll go through the steps needed to get keyboard input from a 
 [here](https://glfw.org/docs/latest/input_guide.html#input_keyboard).
 
 
-1. [Key Input]() *(see 
+1. [Key Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Keyboard-Input#1-key-input) *(see 
 GLFW Wiki [here](https://glfw.org/docs/latest/input_guide.html#input_key) and [here](https://glfw.org/docs/latest/input_guide.html#input_key_name))*
-2. [Text Input]() *(see 
+2. [Text Input](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Keyboard-Input#2-text-input) *(see 
 [GLFW Wiki](https://glfw.org/docs/latest/input_guide.html#input_char))*
 
 ---
