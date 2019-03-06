@@ -79,13 +79,13 @@ now.
 
 The method `glfwCreateWindow` returns a `long` by which we can identify the window. GLFW itself does not handle windows as objects and the id of a 
 window is used to interact with it; this value is referred to as the *window handle*.<br>
-Let's add a field `private long glfwWindow` in our class and then create the window, saving the window handle in `glfwWindow`:
+Let's add a field `private long windowHandle` in our class and then create the window, saving the window handle in `windowHandle`:
 ```java
-glfwWindow = GLFW.glfwCreateWindow( 1280,720,"Window Title",MemoryUtil.NULL,MemoryUtil.NULL );
+windowHandle = GLFW.glfwCreateWindow( 1280,720,"Window Title",MemoryUtil.NULL,MemoryUtil.NULL );
 ```
 Window creation can fail at this stage not returning any value which means we have to make sure the window creation was successful:
 ```java
-if(glfwWindow == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
+if(windowHandle == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
 ```
 Common reasons for the window creation failing are:
 - GLFW was not initialized.
@@ -112,7 +112,7 @@ int yPos = yposArray[0];
 ```
 Some set-methods like `glfwSetWindowTitle` have no corresponding get-method and have to be retrieved differently (see 
 [Advanced GLFW](https://github.com/DesertCookie/OpenGL-LWJGL-Tutorial/wiki/Advanced-GLFW)). It also is important to keep in mind that these get- and 
-set-methods cannot be called while `glfwWindow` is still `NULL` meaning using these methods before `glfwCreateWindow` is impossible.
+set-methods cannot be called while `windowHandle` is still `NULL` meaning using these methods before `glfwCreateWindow` is impossible.
 
 
 #### 5. Showing and Updating the Window
@@ -135,7 +135,7 @@ For a basic game it's often enough to check if the window was closed by the user
 calling `glfwWindowShouldClose`. For convenience I wrapped it in a nice method:
 ```java
 public boolean isOpen() {
-	return !GLFW.glfwWindowShouldClose( glfwWindow );
+	return !GLFW.glfwWindowShouldClose( windowHandle );
 }
 ```
 
@@ -156,7 +156,7 @@ This is a shortened version of how [my class](https://github.com/DesertCookie/Op
 
 ```java
 private static boolean glfwInitialized;
-private long glfwWindow;
+private long windowHandle;
 ```
 ```java
 public Window( String title,int width,int height ) {
@@ -174,10 +174,10 @@ public Window( String title,int width,int height ) {
 	GLFW.glfwWindowHint( GLFW.GLFW_RESIZABLE,GLFW.GLFW_FALSE ); // user cannot resize window
 	GLFW.glfwWindowHint( GLFW.GLFW_VISIBLE,GLFW.GLFW_FALSE ); // window is not automatically visible after creation
 	
-	glfwWindow = GLFW.glfwCreateWindow( width,height,title,MemoryUtil.NULL,MemoryUtil.NULL );
-	if(glfwWindow == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
+	windowHandle = GLFW.glfwCreateWindow( width,height,title,MemoryUtil.NULL,MemoryUtil.NULL );
+	if(windowHandle == MemoryUtil.NULL) throw new IllegalStateException( "GLFW window creation failed" );
 	
-	GLFW.glfwMakeContextCurrent( glfwWindow );
+	GLFW.glfwMakeContextCurrent( windowHandle );
 }
 ```
 ```java
@@ -190,49 +190,49 @@ public static void terminateGlfw() {
 ```
 ```java
 public void setTitle( String title ) {
-    GLFW.glfwSetWindowTitle( glfwWindow,title );
+    GLFW.glfwSetWindowTitle( windowHandle,title );
 }
 public void setSize( int width,int height ) {
-    GLFW.glfwSetWindowSize( glfwWindow,width,height );
+    GLFW.glfwSetWindowSize( windowHandle,width,height );
 }
 public void setPos( int xPos,int yPos ) {
-    GLFW.glfwSetWindowPos( glfwWindow,xPos,yPos );
+    GLFW.glfwSetWindowPos( windowHandle,xPos,yPos );
 }
 public int getWidth() {
     int[] widthArray = new int[ 1 ];
-    GLFW.glfwGetWindowSize( glfwWindow,widthArray,null );
+    GLFW.glfwGetWindowSize( windowHandle,widthArray,null );
     return widthArray[ 0 ];
 }
 public int getHeight() {
     int[] heightArray = new int[ 1 ];
-    GLFW.glfwGetWindowSize( glfwWindow,null,heightArray );
+    GLFW.glfwGetWindowSize( windowHandle,null,heightArray );
     return heightArray[ 0 ];
 }
 public int getXPos() {
     int[] xPosArray = new int[ 1 ];
-    GLFW.glfwGetWindowPos( glfwWindow,xPosArray,null );
+    GLFW.glfwGetWindowPos( windowHandle,xPosArray,null );
     return xPosArray[ 0 ];
 }
 public int getYPos() {
     int[] yPosArray = new int[ 1 ];
-    GLFW.glfwGetWindowPos( glfwWindow,null,yPosArray );
+    GLFW.glfwGetWindowPos( windowHandle,null,yPosArray );
     return yPosArray[ 0 ];
 }
 ```
 ```java
 public boolean isOpen() {
-	return !GLFW.glfwWindowShouldClose( glfwWindow );
+	return !GLFW.glfwWindowShouldClose( windowHandle );
 }
 public void show() {
-    GLFW.glfwShowWindow( glfwWindow );
+    GLFW.glfwShowWindow( windowHandle );
 }
 public void hide() {
-    GLFW.glfwHideWindow( glfwWindow );
+    GLFW.glfwHideWindow( windowHandle );
 }
 public void swapBuffers() {
-    GLFW.glfwSwapBuffers( glfwWindow );
+    GLFW.glfwSwapBuffers( windowHandle );
 }
 public void destroy() {
-    GLFW.glfwDestroyWindow( glfwWindow );
+    GLFW.glfwDestroyWindow( windowHandle );
 }
 ```
