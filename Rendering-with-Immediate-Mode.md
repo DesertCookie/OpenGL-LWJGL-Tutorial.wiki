@@ -140,10 +140,10 @@ and after clearing the screen and you should see a quad, made up of triangles.
 If you want to render using screen space coordinates instead, you can easily convert between them like this (this positions the origin in the top 
 left; `x`, `y`, `w` and `h` being the position and size as `int`s in pixels):
 ```java
-float fx = x * 2.0F / window.getWidth() - 1;
-float fy = y * -2.0F / window.getWidth() + 1;
-float fw = (float) w * 2 / window.getWidth();
-float fh = (float) h * -2 / window.getHeight();
+float fx = x * 2.0F / windowWidth - 1;
+float fy = y * -2.0F / windowWidth + 1;
+float fw = (float) w * 2 / windowWidth;
+float fh = (float) h * -2 / windowHeight;
 ```
 I created a method `drawPixelPerfectQuad( int,int,int,int,Color )` for this. Keep in mind though that the windows title bar counts as height too. On 
 Windows the title bar already occupies 30 pixels. A quad positioned at `x:50` and `y:50` like in 
